@@ -1,0 +1,36 @@
+{
+  "url": "http://127.0.0.1:8080/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "hemba. — Custom software & digital products",
+      "hasCanvas": false,
+      "bodyTextLen": 2716,
+      "bodyTextHash": "f9fe1a8b2b03957626025c9e7d5cc0f76e0bd959ac9d5301a2fd5a038c824596",
+      "bodyTextPrefix": "Skip to content hemba. Services Approach Company Contact Start a",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "hemba. — Custom software & digital products",
+      "hasCanvas": false,
+      "bodyTextLen": 2676,
+      "bodyTextHash": "5ad2c4dac2f05c5d61957765928c21365153de34f7fd8abdcb9857cc45ea4b77",
+      "bodyTextPrefix": "Skip to content hemba. Open menu Software company · Thoubal, Ind",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-preview.json"
+}
