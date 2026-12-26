@@ -17,36 +17,42 @@ const NAV = [
   { href: "#services", id: "services", label: "Services" },
   { href: "#approach", id: "approach", label: "Approach" },
   { href: "#company", id: "company", label: "Company" },
+  { href: "https://portfolio.hembas.site", id: "portfolio", label: "Portfolio" },
   { href: "#contact", id: "contact", label: "Contact" },
 ] as const;
 
-const SERVICES: { icon: LucideIcon; title: string; stack: string; detail: string }[] = [
+const SERVICES: { icon: LucideIcon; id: string; title: string; stack: string; detail: string }[] = [
   {
     icon: Globe,
+    id: "web-development",
     title: "Web development",
     stack: "React, Next.js, Node.js",
     detail: "Product sites, dashboards, and APIs built to stay fast under real use.",
   },
   {
     icon: Smartphone,
+    id: "mobile-apps",
     title: "Mobile apps",
     stack: "React Native, Flutter",
     detail: "iOS and Android applications with the same discipline as the systems behind them.",
   },
   {
     icon: PenLine,
+    id: "ui-ux-design",
     title: "UI / UX design",
     stack: "User-centered design",
     detail: "Interfaces that are clear on first use and still make sense after the hundredth.",
   },
   {
     icon: Cloud,
+    id: "cloud",
     title: "Cloud",
     stack: "AWS, Azure, GCP",
     detail: "Infrastructure sized for what you are shipping — secure, and ready to grow.",
   },
   {
     icon: Compass,
+    id: "consulting",
     title: "Consulting",
     stack: "Architecture and strategy",
     detail: "A practical plan when the stack, the scope, or the roadmap needs a decision.",
@@ -169,6 +175,14 @@ function Inquiry() {
         Request a proposal
         <ArrowUpRight className="size-4" aria-hidden />
       </button>
+      <p className="text-sm text-muted">
+        Sending opens your mail app — your details go to hello@hemba.io and are used only to reply to this
+        inquiry. See our{" "}
+        <a href="/privacy" className="text-fg underline decoration-accent underline-offset-4 hover:text-accent">
+          Privacy Policy
+        </a>
+        .
+      </p>
       <p className="min-h-5 text-sm text-muted" aria-live="polite">
         {status}
       </p>
@@ -270,7 +284,7 @@ export function Landing() {
         Skip to content
       </a>
 
-      <header className="fixed inset-x-0 top-0 z-40 border-b border-line bg-bg/80 backdrop-blur-md">
+      <header className="fixed inset-x-0 top-0 z-40 border-b border-line bg-bg shadow-[0_1px_0_0_var(--color-line)]">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3">
           <a href="#top" className="font-serif text-2xl leading-none text-fg">
             hemba<span className="text-accent">.</span>
@@ -316,7 +330,7 @@ export function Landing() {
           </div>
         </div>
         {open ? (
-          <nav id="mobile-nav" className="border-t border-line px-5 py-2 md:hidden" aria-label="Mobile">
+          <nav id="mobile-nav" className="min-h-[calc(100dvh-4.25rem)] border-t border-line bg-bg px-5 py-4 md:hidden" aria-label="Mobile">
             {NAV.map((item) => (
               <a key={item.id} href={item.href} className="flex min-h-11 items-center text-fg" onClick={() => setOpen(false)}>
                 {item.label}
@@ -324,6 +338,9 @@ export function Landing() {
             ))}
             <a href="#contact" className="flex min-h-11 items-center text-accent" onClick={() => setOpen(false)}>
               Start a project
+            </a>
+            <a href="/privacy" className="flex min-h-11 items-center text-muted" onClick={() => setOpen(false)}>
+              Privacy
             </a>
           </nav>
         ) : null}
@@ -395,7 +412,8 @@ export function Landing() {
             {SERVICES.map((service, index) => (
               <article
                 key={service.title}
-                className={`group border border-line bg-bg p-5 transition-colors duration-200 hover:border-accent ${index < 3 ? "lg:col-span-2" : "lg:col-span-3"}`}
+                id={`service-${service.id}`}
+                className={`group scroll-mt-24 border border-line bg-bg p-5 transition-colors duration-200 hover:border-accent ${index < 3 ? "lg:col-span-2" : "lg:col-span-3"}`}
               >
                 <service.icon className="size-5 text-accent" aria-hidden />
                 <h3 className="mt-4 text-lg font-medium text-fg">{service.title}</h3>
@@ -506,7 +524,7 @@ export function Landing() {
             <ul className="mt-3 space-y-2 text-sm text-muted">
               {SERVICES.map((service) => (
                 <li key={service.title}>
-                  <a href="#services" className="transition-colors duration-200 hover:text-fg">
+                  <a href={`#service-${service.id}`} className="transition-colors duration-200 hover:text-fg">
                     {service.title}
                   </a>
                 </li>
@@ -523,7 +541,17 @@ export function Landing() {
               </li>
               <li>
                 <a href="#company" className="transition-colors duration-200 hover:text-fg">
-                  About
+                  Company
+                </a>
+              </li>
+              <li>
+                <a href="https://portfolio.hembas.site" className="transition-colors duration-200 hover:text-fg">
+                  Portfolio
+                </a>
+              </li>
+              <li>
+                <a href="/privacy" className="transition-colors duration-200 hover:text-fg">
+                  Privacy
                 </a>
               </li>
               <li>
@@ -554,7 +582,12 @@ export function Landing() {
           <PixelWordmark />
         </div>
         <div className="mx-auto flex max-w-6xl flex-col gap-2 border-t border-line px-5 py-4 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 hemba.</p>
+          <p>
+            © 2026 hemba.{" "}
+            <a href="/privacy" className="transition-colors duration-200 hover:text-fg">
+              Privacy
+            </a>
+          </p>
           <Clock />
         </div>
       </footer>
