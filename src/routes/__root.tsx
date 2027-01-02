@@ -12,12 +12,14 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "hemba. — Custom software & digital products" },
+      { title: "Hemba — Website Development, Software & Marketing in Manipur" },
       {
         name: "description",
         content:
-          "hemba. builds custom software, web and mobile products, and cloud systems from Thoubal, Manipur. Drone technology and AI software.",
+          "Hemba builds websites, custom software and marketing for businesses in Thoubal, Imphal & Manipur — websites, apps, ERP systems and social media.",
       },
+      { name: "robots", content: "index, follow" },
+      { name: "author", content: "Hemba" },
       { name: "theme-color", content: "#0a0a0a" },
     ],
     links: [

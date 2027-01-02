@@ -3,12 +3,13 @@ import { createFileRoute } from "@tanstack/react-router";
 export const Route = createFileRoute("/privacy")({
   head: () => ({
     meta: [
-      { title: "Privacy Policy — hemba." },
+      { title: "Privacy Policy — Hemba" },
       {
         name: "description",
-        content: "How hemba. handles the details you send through this website.",
+        content: "How Hemba handles the details you send through this website.",
       },
     ],
+    links: [{ rel: "canonical", href: "https://www.hembas.site/privacy" }],
   }),
   component: Privacy,
 });

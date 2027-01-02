@@ -25,9 +25,9 @@ const SERVICES: { icon: LucideIcon; id: string; title: string; stack: string; de
   {
     icon: Globe,
     id: "web-development",
-    title: "Web development",
+    title: "Website development",
     stack: "React, Next.js, Node.js",
-    detail: "Product sites, dashboards, and APIs built to stay fast under real use.",
+    detail: "Business websites, product sites, dashboards, and APIs for Manipur and beyond — built to stay fast under real use.",
   },
   {
     icon: Smartphone,
@@ -49,6 +49,13 @@ const SERVICES: { icon: LucideIcon; id: string; title: string; stack: string; de
     title: "Cloud",
     stack: "AWS, Azure, GCP",
     detail: "Infrastructure sized for what you are shipping — secure, and ready to grow.",
+  },
+  {
+    icon: Compass,
+    id: "digital-marketing",
+    title: "Digital marketing",
+    stack: "Social media, content, ads",
+    detail: "Social media marketing and content that helps local brands in Imphal, Thoubal and Manipur get seen and get enquiries.",
   },
   {
     icon: Compass,
@@ -349,12 +356,12 @@ export function Landing() {
       <main id="content">
         <section id="top" className="mx-auto max-w-6xl px-5 pt-28 pb-16 lg:pt-32">
           <div className="max-w-3xl">
-            <p className="rise rise-1 text-sm text-muted">Software company · Thoubal, India</p>
+            <p className="rise rise-1 text-sm text-muted">Website, software & marketing company · Thoubal, Manipur</p>
             <h1 className="rise rise-2 mt-4 max-w-xl text-4xl font-medium tracking-tight text-balance text-fg sm:text-5xl">
-              Custom software, delivered on a fixed scope.
+              Websites, software & marketing for Manipur businesses.
             </h1>
             <p className="rise rise-3 mt-5 max-w-lg text-base text-pretty text-muted sm:text-lg">
-              hemba. designs and builds web applications, mobile apps, and cloud systems for startups and enterprises. Drone technology and AI software included. You own the code.
+              Hemba designs and builds websites, custom software, mobile apps and ERP systems, and runs digital marketing for businesses in Thoubal, Imphal and across Manipur. You own the code.
             </p>
             <div className="rise rise-4 mt-8 flex flex-wrap items-center gap-3">
               <a
@@ -403,17 +410,17 @@ export function Landing() {
 
         <section id="services" className="scroll-mt-20 mx-auto max-w-6xl px-5 py-20 sm:py-28">
           <div className="max-w-2xl">
-            <h2 className="text-3xl font-medium tracking-tight text-fg sm:text-4xl">Services</h2>
+            <h2 className="text-3xl font-medium tracking-tight text-fg sm:text-4xl">Website, software & marketing services</h2>
             <p className="mt-3 text-muted">
-              Engagements run from a single product surface to the system around it. Every project ships with a written scope.
+              From a business website to custom software, ERP systems and social media marketing — every project ships with a written scope and fixed price.
             </p>
           </div>
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
-            {SERVICES.map((service, index) => (
+            {SERVICES.map((service) => (
               <article
                 key={service.title}
                 id={`service-${service.id}`}
-                className={`group scroll-mt-24 border border-line bg-bg p-5 transition-colors duration-200 hover:border-accent ${index < 3 ? "lg:col-span-2" : "lg:col-span-3"}`}
+                className={`group scroll-mt-24 border border-line bg-bg p-5 transition-colors duration-200 hover:border-accent lg:col-span-2`}
               >
                 <service.icon className="size-5 text-accent" aria-hidden />
                 <h3 className="mt-4 text-lg font-medium text-fg">{service.title}</h3>
@@ -451,9 +458,9 @@ export function Landing() {
           <div className="mx-auto grid max-w-6xl gap-10 px-5 py-20 sm:py-28 lg:grid-cols-2">
             <div>
               <p className="text-sm text-muted">Company</p>
-              <h2 className="mt-3 text-3xl font-medium tracking-tight text-fg sm:text-4xl">A software company in Manipur.</h2>
+              <h2 className="mt-3 text-3xl font-medium tracking-tight text-fg sm:text-4xl">A website, software & marketing company in Manipur.</h2>
               <p className="mt-4 max-w-lg text-muted">
-                hemba. helps businesses ship production software — web, mobile, cloud, and the systems around drone technology and AI. Founded and led by Hemba Sanasam.
+                Hemba helps businesses in Thoubal, Imphal and across Manipur grow online — websites, custom software, mobile apps, ERP systems and digital marketing. Our products include HeDesk, clinic management software at hedesk.help. Founded and led by Sanasam Hemba Singh.
               </p>
             </div>
             <dl className="grid content-start gap-px border border-line bg-line sm:grid-cols-2">
@@ -463,7 +470,7 @@ export function Landing() {
               </div>
               <div className="bg-bg p-5">
                 <dt className="text-xs text-muted">Focus</dt>
-                <dd className="mt-2 text-fg">Custom software, drones, AI</dd>
+                <dd className="mt-2 text-fg">Websites, software, marketing</dd>
               </div>
               <div className="bg-bg p-5">
                 <dt className="text-xs text-muted">Email</dt>
@@ -517,7 +524,7 @@ export function Landing() {
             <p className="font-serif text-xl text-fg">
               hemba<span className="text-accent">.</span>
             </p>
-            <p className="mt-2 text-sm text-muted">Custom software and digital products.</p>
+            <p className="mt-2 text-sm text-muted">Websites, software & marketing in Manipur.</p>
           </div>
           <div>
             <p className="text-sm font-medium text-fg">Services</p>
@@ -547,6 +554,11 @@ export function Landing() {
               <li>
                 <a href="https://portfolio.hembas.site" className="transition-colors duration-200 hover:text-fg">
                   Portfolio
+                </a>
+              </li>
+              <li>
+                <a href="https://hedesk.help" className="transition-colors duration-200 hover:text-fg">
+                  HeDesk — clinic software
                 </a>
               </li>
               <li>
